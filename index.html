@@ -33,14 +33,49 @@ figure{break-inside:avoid;margin:0 0 28px;color:#142b31}figure img{width:100%;di
 #browse{display:inline-block;margin-top:18px;text-underline-offset:5px}#browse[hidden]{display:none}
 @media(max-width:670px){header,footer{left:6%;right:6%}header{top:3%}#headline{left:7%;top:19%;max-width:90%}h1{font-size:24vw;margin-bottom:14px}p{font-size:16px;letter-spacing:.025em}#gallery{columns:1}footer div{gap:10px}footer span{letter-spacing:.05em;font-size:13px}nav button{width:37px;height:37px}footer{bottom:4%}#mark{width:32px}}
 @media(max-height:550px){#cover{min-height:390px}#headline{top:20%}h1{font-size:18vh;margin-bottom:6px}p{font-size:16px}nav button{height:32px;width:32px}}
+
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+header>div{display:flex;align-items:center;gap:26px}header a,aside a{font-weight:500;text-decoration:none}header a:hover,aside a:hover{text-decoration:underline;text-underline-offset:5px}
+header strong{max-width:48%;line-height:1.3}header strong span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#mark{flex:none}
+#headline{top:20%}#intro{line-height:1.6}
+#down{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:white;text-decoration:none;letter-spacing:2px;text-shadow:0 1px 7px #082537}
+#down i{width:20px;height:30px;border:1px solid;border-radius:13px;text-align:center}#down i:before{content:'';display:inline-block;width:3px;height:7px;background:white;border-radius:4px;vertical-align:top;margin-top:6px}
+#collection,aside{margin:0 auto;width:min(89%,1570px);color:#173346}
+#collection{padding:clamp(52px,7vw,116px) 0}
+h2{font-family:Georgia,'Songti SC',SimSun,serif;font-size:clamp(30px,4vw,58px);line-height:1.3;margin:0 0 16px;font-weight:400;letter-spacing:.04em}
+#collection p,aside p{color:#4a6069;line-height:1.8;letter-spacing:.02em;font-size:16px;max-width:690px;overflow-wrap:anywhere}
+#categories{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px}
+#categories button{font-size:15px;padding:3px 0;color:#52636a;border-bottom:2px solid transparent}#categories button[aria-pressed=true]{color:#122f42;border-color:#ed6a42}
+#gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 2.2vw;columns:auto;padding:0;margin-top:34px}
+#gallery button{display:block;text-align:left;min-width:0}
+#gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s;cursor:zoom-in}
+#gallery button:hover img{transform:scale(1.035)}#gallery .pic{display:block;overflow:hidden;background:#e2e7e5}
+#gallery b{display:block;margin-top:14px;font-weight:500;font-size:20px;line-height:1.4;overflow-wrap:anywhere}
+#gallery small{display:block;font-size:14px;color:#62757a;margin-top:6px;overflow-wrap:anywhere}
+aside{border-top:1px solid #b9c7c9;display:flex;align-items:flex-start;justify-content:space-between;padding:34px 0 54px;gap:22px}
+aside a{overflow-wrap:anywhere}aside a:last-child{flex:none}aside h3{margin:0 0 8px;font-size:18px;overflow-wrap:anywhere}
+body:has(dialog[open]){overflow:hidden}
+#zoom{width:100%;height:100%;max-height:none;max-width:none;padding:0;background:#07151e;color:#fff;border-radius:0}
+#zoom[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+#zoom .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4%}
+#zoom button{padding:9px 16px;font-size:15px;border:1px solid #ffffff60;border-radius:35px;flex:none}
+#zoom img{object-fit:contain;width:100%;height:100%;min-height:0;cursor:zoom-out;touch-action:pan-y pinch-zoom}
+#zoom h3,#zoom p{font-family:inherit;font-size:16px;margin:0;overflow-wrap:anywhere;line-height:1.5}
+#zoom p{font-size:14px;color:#c9d8dc}#zoom .caption{max-height:21vh;overflow:auto;text-align:center}
+@media(max-width:900px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#headline{top:18%}}
+@media(max-width:670px){#gallery{grid-template-columns:1fr;gap:30px}header>div{gap:14px}#share{padding:8px 0}#share svg{display:none}header{font-size:14px}header strong{gap:6px;letter-spacing:0}#headline{top:18%}#down{left:auto;right:6%;transform:none;bottom:4.4%}footer>span{display:none}#zoom .row:last-child{flex-wrap:wrap;padding-bottom:calc(20px + env(safe-area-inset-bottom))}#zoom .caption{order:-1;flex-basis:100%;margin-bottom:6px}aside{flex-wrap:wrap}#intro{max-width:80vw}}
+@media(max-height:550px){#headline{top:19%}#intro{line-height:1.4}#down i{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#gallery img{transition:none}}
 </style>
 <main>
 <div id="cover">
 <canvas aria-hidden="true"></canvas>
 <header>
-<strong><svg id="mark" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path d="M3 23Q16 6 25 22M13 25Q24 14 33 21M7 28H29"/><circle cx="21" cy="10" r="3" fill="currentColor" stroke="none"/></svg>个人作品集</strong>
+<strong><svg id="mark" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><path d="M3 23Q16 6 25 22M13 25Q24 14 33 21M7 28H29"/><circle cx="21" cy="10" r="3" fill="currentColor" stroke="none"/></svg><span id="signature">个人作品集</span></strong>
+<div><a href="#collection" id="worksLink">画廊</a><a href="#about" id="aboutLink" hidden>关于</a>
 <button id="share"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg><span>分享</span></button>
-</header>
+</div></header>
 <div id="headline"><h1 lang="en">Portfolio</h1><p id="intro">你好，欢迎来访。<br>第一批作品正在整理中。</p><a hidden id="browse" href="#gallery">浏览作品</a></div>
 <footer>
 <div><nav aria-label="切换封面光线">
@@ -49,30 +84,31 @@ figure{break-inside:avoid;margin:0 0 28px;color:#142b31}figure img{width:100%;di
 <button title="月夜" aria-label="月夜" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 15A9.2 9.2 0 0 1 9 3a9.2 9.2 0 1 0 11.8 12Z"/></svg></button>
 </nav><span id="light" aria-live="polite">晨雾</span></div>
 <span>山海之间</span>
-</footer>
+</footer><a id="down" href="#collection"><i></i><span>浏览画廊</span></a>
 </div>
-<section id="gallery" aria-label="作品"></section>
+
+<section id="collection"><h2>封面画廊</h2><p id="note">作品还在整理中。这里先展示本站的三幅山海主题插画，点击可看大图。</p>
+<div id="categories"></div><div id="gallery"></div></section>
+<aside id="about"><div><h3 id="name">个人作品集</h3><p id="aboutText"></p><a id="mail" hidden></a></div><a href="#cover">回到顶部</a></aside>
 </main>
 <dialog><strong>复制网站链接</strong><input readonly aria-label="网站地址"><button>关闭</button></dialog>
+<dialog id="zoom" aria-label="大图浏览"><div class="row"><span id="counter"></span><button id="exit">关闭</button></div>
+<img alt="" id="full"><div class="row"><button id="prev">上一张</button><div class="caption"><h3></h3><p></p></div><button id="next">下一张</button></div></dialog>
+<script type="application/json" id="portfolio-data">{"author":"","bio":"","contact":"","items":[]}</script>
 <script>
-// 在此添加已整理好的作品，格式为 {file:'images/海.jpg',title:'海'}。
-const works=[];
+const data=JSON.parse(document.getElementById("portfolio-data").textContent);
 const $=q=>document.querySelector(q), c=$('canvas'),g=c.getContext('2d'),modes=[...document.querySelectorAll('nav button')];
-if(works.length){
- $('#intro').textContent='你好，欢迎来看看我的作品。';$('#browse').hidden=false;
- document.querySelector('meta[name=description]').content='个人作品集';
- for(const item of works){let f=document.createElement('figure'),a=document.createElement('a'),im=new Image(),cap=document.createElement('figcaption');im.src=a.href=item.file;im.loading='lazy';cap.textContent=im.alt=item.title;a.append(im);f.append(a,cap);$('#gallery').append(f)}
-}
 const palettes=[
  ['#bad9e4','#f8f6e6','#ff6241','#b1ced0','#81adbb','#4e869c','#22556d','#0c3045','#badad8','#133246'],
  ['#f1b1a3','#ffe6b7','#fff2bd','#dfac8c','#c77b69','#a55350','#682f40','#31192d','#f5c191','#421e2c'],
  ['#0b1533','#627bb2','#fff4cb','#526c98','#334f7d','#263d61','#142449','#080e25','#536f99','#fffbef']
 ];
-let mode=0,seed;
+let active=0,seed;
 function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
-function draw(){
- const ratio=Math.min(devicePixelRatio||1,2,2300/c.clientWidth,2300/c.clientHeight),W=c.width=Math.round(c.clientWidth*ratio),H=c.height=Math.round(c.clientHeight*ratio),P=palettes[mode],tall=W/H<.93;
- seed=9141;const sx=W*(tall?.73:.758),sy=H*(tall?.497:.362),R=Math.min(W*.115,H*.105),water=H*.706;
+function draw(c=$('canvas'),mode=active,thumb=false){
+ const g=c.getContext("2d");
+ if(!thumb&&(!c.clientWidth||!c.clientHeight))return;const ratio=Math.min(devicePixelRatio||1,2,2300/c.clientWidth,2300/c.clientHeight),W=c.width=thumb?1440:Math.round(c.clientWidth*ratio),H=c.height=thumb?1080:Math.round(c.clientHeight*ratio),P=palettes[mode],tall=W/H<.93;
+ seed=thumb?9141+mode*305:9141;const sx=W*(thumb?[.69,.28,.59][mode]:tall?.73:.758),sy=H*(thumb?[.27,.418,.225][mode]:tall?.497:.362),R=Math.min(W*.115,H*.105),water=H*.706;
  let sky=g.createLinearGradient(0,0,0,water);sky.addColorStop(0,P[0]);sky.addColorStop(1,P[1]);g.fillStyle=sky;g.fillRect(0,0,W,H);
  if(mode===2){for(let i=0;i<200;i++){g.fillStyle='rgba(255,255,244,'+rand()*.7+')';g.fillRect(W*rand(),H*rand()*.6,ratio,ratio)}}
  g.fillStyle=P[2];g.beginPath();g.arc(sx,sy,R,0,Math.PI*2);g.fill();
@@ -94,17 +130,65 @@ function draw(){
  ridge([.685,.721,.74,.784,.81,.826,.86,.9,.922,.954,.995,1.05],P[7],.023);
  ridge([1.2,1.13,1.09,1.06,1.04,.995,.963,.934,.91,.879,.856,.821,.796,.72],P[7],.022);
  for(let [x,y,size] of [[.607,.393,1],[.637,.37,.68],[.58,.43,.53],[.608,.441,.41],[.66,.39,.38]]){
-  x=(tall?x-.17:x)*W;y=(tall?y+.097:y)*H;let k=size*Math.min(W*.014,H*.022);
+  x=(thumb?x-[.30,.025,.27][mode]:tall?x-.17:x)*W;y=(tall?y+.097:y)*H;let k=size*Math.min(W*.014,H*.022);
   g.fillStyle=P[9];g.beginPath();g.moveTo(x-k,y-k*.33);g.quadraticCurveTo(x-k*.3,y-k*.33,x,y);g.quadraticCurveTo(x+k*.42,y-k*.7,x+k,y-k*.62);g.quadraticCurveTo(x+k*.4,y-k*.5,x,y+k*.18);g.closePath();g.fill();
  }
+ 
+ if(thumb){
+  if(mode===0){
+   g.fillStyle=P[7];g.beginPath();g.moveTo(950,842);g.lineTo(1030,842);g.lineTo(1013,855);g.lineTo(965,855);g.fill();
+   g.fillRect(989,770,2,76);g.fillStyle='#fff7db';g.beginPath();g.moveTo(983,772);g.lineTo(983,837);g.lineTo(947,837);g.fill();g.beginPath();g.moveTo(995,795);g.lineTo(1020,837);g.lineTo(995,837);g.fill();
+  }else if(mode===1){
+   g.translate(1210,846);g.fillStyle='#ffe7be';g.beginPath();g.moveTo(-15,-120);g.lineTo(15,-120);g.lineTo(28,4);g.lineTo(-28,4);g.fill();g.fillStyle=P[7];g.fillRect(-21,-122,42,8);g.fillRect(-14,-147,28,25);g.beginPath();g.moveTo(-21,-147);g.lineTo(0,-164);g.lineTo(21,-147);g.fill();g.fillStyle=P[2];g.fillRect(-9,-141,18,14);g.fillStyle=P[7];g.fillRect(-3,-93,6,13);g.fillRect(-3,-60,6,13);g.resetTransform();
+  }else{
+   for(let t=0;t<120;t++){let x=rand()*1440,y=x<740?840+x*.26:1250-x*.21,k=24+rand()*160;g.fillStyle='#071124';g.beginPath();g.moveTo(x,y-k);g.lineTo(x-k*.21,y+50);g.lineTo(x+k*.21,y+50);g.fill();g.fillRect(x-2,y+45,4,240)}
+  }
+ }
  let pixels=g.getImageData(0,0,W,H),v=pixels.data;for(let i=0;i<v.length;i+=4){let a=(rand()-.5)*18;v[i]+=a;v[i+1]+=a;v[i+2]+=a}g.putImageData(pixels,0,0);
- document.body.style.setProperty('--ink',P[9]);$('#light').textContent=modes[mode].title;modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ if(thumb)return;document.body.style.setProperty('--ink',P[9]);$('#light').textContent=modes[mode].title;modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
 }
-modes.forEach((b,i)=>b.onclick=()=>{mode=i;draw()});draw();
-let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(draw,100)};
+modes.forEach((b,i)=>b.onclick=()=>{active=i;draw()});draw();
+if(window.ResizeObserver)new ResizeObserver(()=>draw()).observe(c);let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(draw,100)};
 const dlg=$('dialog');$('dialog button').onclick=()=>dlg.close();
 $('#share').onclick=async()=>{const url=location.href.split('#')[0];if(location.protocol==='file:'){dlg.querySelector('strong').textContent='本地预览，请使用发布后的网址分享';dlg.querySelector('input').hidden=true;dlg.showModal();return}
 try{await navigator.clipboard.writeText(url);$('#share span').textContent='链接已复制';setTimeout(()=>$('#share span').textContent='分享',2200)}
 catch{dlg.querySelector('input').value=url;dlg.showModal();dlg.querySelector('input').select()}};
-</script>
-</html>
+const zoom=$('#zoom'),list=$('#gallery'),has=data.items.length>0;
+let all=has?data.items:['晨雾 · 归帆','晚霞 · 灯塔','月夜 · 松林'].map((title,i)=>({title,mode:i})),shown=[],index=0;
+if(data.author){$('#signature').textContent=$('#name').textContent=data.author}
+if(data.bio||data.contact){$('#aboutLink').hidden=false;$('#aboutText').textContent=data.bio}
+if(data.contact){const a=$('#mail');a.href='mailto:'+encodeURIComponent(data.contact).replace('%40','@');a.textContent=data.contact;a.hidden=false}
+if(has){
+ $('#worksLink').textContent='作品';$('#down span').textContent='浏览作品';$('#collection h2').textContent='精选作品';
+ $('#note').hidden=true;$('#intro').textContent='你好，欢迎来看看我的作品。';
+ all.forEach((x,i)=>{x.category=(x.category||'').trim()||'未分类';x.title=x.title.trim()||'作品 '+(i+1)})
+}
+function buildList(cat=null){
+ shown=all.filter(x=>cat===null||cat===x.category);list.replaceChildren();
+ for(const [i,item] of shown.entries()){
+  const b=document.createElement('button'),im=new Image();im.alt='';im.loading='lazy';
+  b.innerHTML='<span class="pic"></span><b></b><small></small>';b.querySelector('b').textContent=item.title;b.querySelector('small').textContent=has&&item.category!=='未分类'?item.category:'';
+  b.querySelector('.pic').append(im);b.onclick=()=>view(i);list.append(b);
+  function paint(){if(!item.src){const surface=document.createElement('canvas');draw(surface,item.mode,true);item.src=surface.toDataURL('image/webp',.88)}im.src=item.src}
+  if(!has&&'IntersectionObserver' in window){const io=new IntersectionObserver(rows=>{if(rows.some(r=>r.isIntersecting)){paint();io.disconnect()}},{rootMargin:'300px'});io.observe(b)}else paint()
+ }
+}
+const cats=[...new Set(all.map(x=>x.category))];
+if(cats.length>1)for(const cat of [null,...cats]){
+ const b=document.createElement('button');b.textContent=cat===null?'全部':cat;b.setAttribute('aria-pressed',cat===null);b.onclick=()=>{for(let child of $('#categories').children)child.setAttribute('aria-pressed',child===b);buildList(cat)};$('#categories').append(b)
+}
+function view(i){
+ index=(i+shown.length)%shown.length;const item=shown[index];
+ $('#full').src=item.src;$('#full').alt=item.title;$('#counter').textContent=(index+1)+' / '+shown.length;
+ $('#zoom h3').textContent=item.title;$('#zoom p').textContent=item.caption||'';
+ $('#next').disabled=$('#prev').disabled=shown.length===1;
+ if(!zoom.open)zoom.showModal()
+}
+$('#prev').onclick=()=>view(index-1);$('#next').onclick=()=>view(index+1);
+$('#exit').onclick=$('#full').onclick=()=>zoom.close();
+zoom.onkeydown=e=>{if(e.key==='ArrowLeft')view(index-1);if(e.key==='ArrowRight')view(index+1)};
+let start;$('#full').ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+$('#full').ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],dist=start.clientX-t.clientX;if(Math.abs(dist)>55&&Math.abs(dist)>Math.abs(start.clientY-t.clientY)){if(e.cancelable)e.preventDefault();view(index+Math.sign(dist))}start=null};
+buildList();
+
+</script></html>
